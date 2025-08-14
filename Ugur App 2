@@ -1,0 +1,100 @@
+import os
+
+def clear_terminal():
+    os.system('cls' if os.name == 'nt' else 'clear')
+
+clear_terminal()
+
+
+
+# bir araba tamir dukkani uygulamasi yapmaliyiz
+# arabalarin bilgilerini tutacagiz
+# araba bilgileri: kullanici, plaka, marka, ariza
+# arabalar tamir bekleyenler ve hazir arabalar olarak ikiye ayrilacak
+
+
+class Application:
+    def __init__(self):
+        print('Database initializing')
+        self.db = Database()
+        print('Database initialized')
+        self.key = 'Naber'
+        self.ExitKey = 'Q'
+        self.araba = araba
+        pass
+
+    def menuyu_kostur(self):
+        self.valid_actions = {'0', '1', '2', '3', 'Q'}
+        while self.key != self.ExitKey:
+            print("0 for Arabalar Listesi")
+            print("1 for araba ekle")
+            print("2 for araba tamir et")
+            print("3 for araba sil")
+            print("Q for cikis")
+            command = input("islem seciniz: ")
+            if command in self.valid_actions:
+                print(f'{command} secildi')
+                if command == '0':
+                    self.db.arabalar_listesi()
+                elif command == '1':
+                    Data= input('Araba bilgilerini giriniz (kullanici, plaka, marka, ariza): ').split(',')
+                    if len(Data) != 4:
+                        print("Lutfen 4 bilgi giriniz: kullanici, plaka, marka, ariza")
+                    else:
+                        kullanici, plaka, marka, ariza = Data
+                        yeni_araba = self.araba(kullanici, plaka, marka, ariza)
+                        self.db.araba_ekle(yeni_araba)
+                        print(f"{plaka} plakalı araba tamir bekleyenler listesine eklendi.")
+                elif command == '2':
+                    plaka = input('Tamir edilen arabanin plakasini giriniz: ') 
+                    for araba in self.db.tamir_bekleyenler:
+                        if araba.plaka == plaka:
+                            self.db.tamir_et(araba)
+                            print(f"{plaka} plakalı araba tamir edildi ve hazir arabalar listesine eklendi.")
+                        else:
+                            print(f"{plaka} plakalı araba tamir bekleyenler listesinde bulunamadi.")
+                elif command == '3':
+                    plaka = input('Silinecek arabanin plakasini giriniz: ')
+                    self.db.araba_sil(plaka)
+                    print(f"{plaka} plakalı araba tamir bekleyenler listesinden silindi.") 
+        else:
+            print("Lutfen asagidaki islemlerden birini seciniz")
+
+
+class Database:
+
+    def __init__(self):
+        self.tamir_bekleyenler = []
+        self.hazir_arabalar = []
+        self.araba= araba
+        pass
+
+    def arabalar_listesi(self):
+        print("\nTamir Bekleyen Arabalar:")
+        for araba in self.tamir_bekleyenler:
+            print(f"{araba.kullanici} - {araba.plaka} - {araba.marka} - {araba.ariza}")
+        print("\nHazır Arabalar:")
+        for araba in self.hazir_arabalar:
+            print(f"{araba.kullanici} - {araba.plaka} - {araba.marka} - {araba.ariza}")
+
+    def araba_ekle(self, araba):
+        self.tamir_bekleyenler.append(araba)
+    
+    def tamir_et(self, araba):
+        self.tamir_bekleyenler.remove(araba)
+        self.hazir_arabalar.append(araba)
+
+    def araba_sil(self, plaka):
+        self.tamir_bekleyenler.remove(araba)
+        self.hazir_arabalar.remove(araba)
+       
+
+class araba:
+    def __init__(self, kullanici, plaka, marka, ariza):
+        self.kullanici = kullanici
+        self.plaka = plaka
+        self.marka = marka
+        self.ariza = ariza       
+            
+app = Application()
+app.menuyu_kostur()
